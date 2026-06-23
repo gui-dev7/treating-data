@@ -1,0 +1,239 @@
+@import url("https://fonts.googleapis.com/css2?family=Danfo&display=swap");
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@font-face {
+  font-family: "Sekuya";
+  src: local("Sekuya");
+  font-display: swap;
+}
+
+:root {
+  --color-bg: #ffffff;
+  --color-surface: #f7f7f7;
+  --color-card: #ffffff;
+  --color-border: #e5e5e5;
+  --color-text: #111111;
+  --color-muted: #666666;
+  --color-accent: #d71920;
+  --color-accent-hover: #b9151b;
+  --color-error: #d71920;
+  --color-success: #139a63;
+  --color-warning: #d97706;
+  --shadow-soft: 0 18px 50px rgba(17, 17, 17, 0.08);
+}
+
+html[data-theme="dark"] {
+  --color-bg: #080808;
+  --color-surface: #111111;
+  --color-card: #171717;
+  --color-border: #2a2a2a;
+  --color-text: #f5f5f5;
+  --color-muted: #a3a3a3;
+  --color-accent: #f5c542;
+  --color-accent-hover: #ffd95a;
+  --color-error: #ff4d4d;
+  --color-success: #3ddc97;
+  --color-warning: #ffb020;
+  --shadow-soft: 0 18px 50px rgba(0, 0, 0, 0.32);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  min-height: 100vh;
+  margin: 0;
+  background: var(--color-bg);
+  color: var(--color-text);
+  font-family: Inter, "Segoe UI", Arial, sans-serif;
+  letter-spacing: 0;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--color-surface);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--color-border);
+  border-radius: 999px;
+}
+
+.panel {
+  border: 1px solid var(--color-border);
+  background: var(--color-card);
+  border-radius: 8px;
+  box-shadow: var(--shadow-soft);
+}
+
+.surface {
+  border: 1px solid var(--color-border);
+  background: var(--color-surface);
+  border-radius: 8px;
+}
+
+.number-tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+.font-sekuya {
+  font-family: "Sekuya", Inter, "Segoe UI", Arial, sans-serif;
+}
+
+.preloader-danfo-title {
+  font-family: "Danfo", "Sekuya", Inter, "Segoe UI", Arial, sans-serif;
+  font-size: clamp(4.75rem, 16vw, 11rem);
+  font-weight: 400;
+  line-height: 0.86;
+  text-transform: uppercase;
+}
+
+.preloader-cover {
+  overflow: hidden;
+  background:
+    linear-gradient(180deg, color-mix(in srgb, var(--color-accent) 7%, transparent), transparent 46%),
+    linear-gradient(90deg, transparent, color-mix(in srgb, var(--color-border) 48%, transparent), transparent),
+    var(--color-bg);
+}
+
+.preloader-cover::before {
+  position: absolute;
+  inset: 0;
+  content: "";
+  background: linear-gradient(110deg, transparent 28%, color-mix(in srgb, var(--color-accent) 12%, transparent) 50%, transparent 72%);
+  animation: preloader-brand-sweep 1.6s ease-in-out infinite;
+}
+
+.preloader-watermark {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  align-content: center;
+  gap: 22px;
+  opacity: 0.18;
+  pointer-events: none;
+  transform: rotate(-5deg);
+}
+
+.preloader-watermark span {
+  display: block;
+  min-width: max-content;
+  color: transparent;
+  font-size: 44px;
+  font-weight: 800;
+  line-height: 1;
+  text-transform: uppercase;
+  white-space: nowrap;
+  -webkit-text-stroke: 1px color-mix(in srgb, var(--color-text) 22%, transparent);
+  animation: preloader-word-drift 4s ease-in-out infinite;
+}
+
+.preloader-watermark span:nth-child(2) {
+  animation-delay: 0.35s;
+  animation-direction: reverse;
+}
+
+.preloader-watermark span:nth-child(3) {
+  animation-delay: 0.7s;
+}
+
+.preloader-brand {
+  position: relative;
+  z-index: 1;
+  width: min(840px, 100%);
+}
+
+.preloader-kicker {
+  color: var(--color-accent);
+  font-size: 11px;
+  font-weight: 800;
+  text-transform: uppercase;
+}
+
+.preloader-loader {
+  width: min(460px, 82vw);
+  height: 3px;
+  overflow: hidden;
+  background: color-mix(in srgb, var(--color-border) 72%, transparent);
+}
+
+.preloader-loader-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--color-accent), var(--color-success), var(--color-accent));
+}
+
+.preloader-terms {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px 18px;
+  color: var(--color-muted);
+  font-size: 10px;
+  font-weight: 800;
+  text-transform: uppercase;
+}
+
+@keyframes preloader-brand-sweep {
+  0% {
+    opacity: 0;
+    transform: translateX(-58%);
+  }
+
+  45% {
+    opacity: 1;
+  }
+
+  100% {
+    opacity: 0;
+    transform: translateX(58%);
+  }
+}
+
+@keyframes preloader-word-drift {
+  0%,
+  100% {
+    transform: translateX(-7%);
+  }
+
+  50% {
+    transform: translateX(7%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
+}
