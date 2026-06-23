@@ -32,4 +32,4 @@ O Treating Data transforma planilhas em uma visão estruturada da qualidade dos 
 
 ## Aplicação
 
-O acesso público será disponibilizado aqui após a publicação.
+[Acessar o Treating Data](https://treating-data.vercel.app)
